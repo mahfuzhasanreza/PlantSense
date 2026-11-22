@@ -104,11 +104,11 @@ const Footer = () => {
             </h3>
             <div className="space-y-4">
               <a
-                href="mailto:mreza221203@bscse.uiu.ac.bd"
+                href="mailto:mahfuzhasanreza1@gmail.com"
                 className="flex items-center space-x-2 text-gray-600 hover:text-green-600 transition-colors duration-300 group text-sm"
               >
                 <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                <span>mreza221203@bscse.uiu.ac.bd</span>
+                <span>mahfuzhasanreza1@gmail.com</span>
               </a>
               
               {/* Social Links */}

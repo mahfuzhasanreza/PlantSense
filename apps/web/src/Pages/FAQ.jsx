@@ -194,7 +194,7 @@ const FAQ = () => {
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-4">
               <div className="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
-                <p className="text-white font-semibold">📧 mreza221203@bscse.uiu.ac.bd</p>
+                <p className="text-white font-semibold">📧 mahfuzhasanreza1@gmail.com</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
                 <p className="text-white font-semibold">🕐 24/7 Support Available</p>

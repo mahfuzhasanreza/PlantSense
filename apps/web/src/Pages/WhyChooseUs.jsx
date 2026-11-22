@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Shield, Zap, TrendingUp, Award, Globe, Sparkles, Target, Users } from 'lucide-react';
 
 const WhyChooseUs = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
-
   const reasons = [
     {
       icon: Zap,
@@ -126,42 +124,27 @@ const WhyChooseUs = () => {
           {reasons.map((reason, index) => (
             <div
               key={index}
-              onMouseEnter={() => setHoveredCard(index)}
-              onMouseLeave={() => setHoveredCard(null)}
-              className={`group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-green-400 ${
-                hoveredCard === index ? 'transform scale-105 -translate-y-2' : ''
-              }`}
+              className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-green-300 transition-[box-shadow,border-color] duration-200"
             >
-              {/* Background Gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${reason.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500 rounded-2xl`}></div>
-
               {/* Icon */}
-              <div className="relative mb-4">
-                <div className={`${reason.bgColor} w-16 h-16 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <reason.icon className={`w-8 h-8 ${reason.iconColor} ${hoveredCard === index ? 'animate-bounce' : ''}`} />
-                </div>
-                {hoveredCard === index && (
-                  <div className="absolute -inset-2 bg-green-400 rounded-xl blur-md opacity-30 animate-pulse"></div>
-                )}
+              <div className={`${reason.bgColor} w-14 h-14 rounded-lg flex items-center justify-center mb-4`}>
+                <reason.icon className={`w-7 h-7 ${reason.iconColor}`} />
               </div>
 
               {/* Content */}
-              <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
                 {reason.title}
               </h3>
-              
+
               <p className="text-gray-600 text-sm leading-relaxed mb-4">
                 {reason.description}
               </p>
 
               {/* Stats Badge */}
-              <div className={`inline-flex flex-col items-start bg-gradient-to-r ${reason.color} text-white px-4 py-2 rounded-lg shadow-md`}>
+              <div className={`inline-flex flex-col items-start bg-gradient-to-r ${reason.color} text-white px-4 py-2 rounded-lg`}>
                 <span className="text-2xl font-bold">{reason.stats}</span>
                 <span className="text-xs opacity-90">{reason.statsLabel}</span>
               </div>
-
-              {/* Bottom Border */}
-              <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${reason.color} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 rounded-b-2xl`}></div>
             </div>
           ))}
         </div>
@@ -187,7 +170,7 @@ const WhyChooseUs = () => {
               {benefits.map((benefit, index) => (
                 <div
                   key={index}
-                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300 border border-white/20 hover:scale-105"
+                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition-colors duration-200 border border-white/20"
                 >
                   <benefit.icon className="w-8 h-8 text-white mx-auto mb-3" />
                   <div className="text-4xl font-bold text-white mb-2">{benefit.value}</div>

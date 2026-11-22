@@ -347,7 +347,7 @@ const About = () => {
                 <Mail className="w-6 h-6 text-green-600" />
               </div>
               <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-              <p className="text-gray-600">mreza221203@bscse.uiu.ac.bd</p>
+              <p className="text-gray-600">mahfuzhasanreza1@gmail.com</p>
             </div>
 
             <div className="text-center">

@@ -193,14 +193,14 @@ const TechnologyStack = () => {
             <div
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
-              className={`group cursor-pointer px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
+              className={`cursor-pointer px-6 py-3 rounded-xl font-semibold border transition-colors duration-200 ${
                 activeCategory === category.id
-                  ? `bg-gradient-to-r ${category.id === 'hardware' ? 'from-blue-500 to-blue-600' : category.id === 'ai' ? 'from-purple-500 to-purple-600' : category.id === 'backend' ? 'from-green-500 to-green-600' : 'from-cyan-500 to-cyan-600'} text-white shadow-lg scale-110`
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 border border-gray-300'
+                  ? `bg-gradient-to-r ${category.id === 'hardware' ? 'from-blue-500 to-blue-600' : category.id === 'ai' ? 'from-purple-500 to-purple-600' : category.id === 'backend' ? 'from-green-500 to-green-600' : 'from-cyan-500 to-cyan-600'} text-white border-transparent shadow-sm`
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 border-gray-300'
               }`}
             >
               <div className="flex items-center space-x-2">
-                <category.icon className={`w-5 h-5 ${activeCategory === category.id ? 'animate-bounce' : ''}`} />
+                <category.icon className="w-5 h-5" />
                 <span>{category.name}</span>
               </div>
             </div>
@@ -212,42 +212,33 @@ const TechnologyStack = () => {
           {technologies[activeCategory].map((tech, index) => (
             <div
               key={index}
-              className="group relative bg-white rounded-2xl p-6 border border-gray-200 hover:border-green-400 hover:shadow-2xl transition-all duration-500 hover:scale-105"
+              className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-green-300 transition-[box-shadow,border-color] duration-200"
               style={{
                 animation: 'fadeInUp 0.5s ease-out forwards',
                 animationDelay: `${index * 100}ms`,
                 opacity: 0
               }}
             >
-              {/* Glowing Background */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${tech.bgGradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-2xl`}></div>
-
-              {/* Icon Container */}
-              <div className="relative mb-4">
-                <div className={`${tech.bgSolid} w-16 h-16 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                  <tech.icon className="w-8 h-8 text-white" />
-                </div>
-                <div className={`absolute -inset-2 bg-gradient-to-br ${tech.bgGradient} rounded-xl blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-300`}></div>
+              {/* Icon */}
+              <div className={`${tech.bgSolid} w-14 h-14 rounded-lg flex items-center justify-center mb-4`}>
+                <tech.icon className="w-7 h-7 text-white" />
               </div>
 
               {/* Content */}
-              <div className="relative space-y-2">
-                <h3 className="text-xl font-bold text-gray-900 group-hover:text-green-600 transition-all">
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold text-gray-900">
                   {tech.name}
                 </h3>
-                
+
                 <p className="text-gray-600 text-sm leading-relaxed">
                   {tech.description}
                 </p>
 
                 {/* Specs Badge */}
-                <div className={`inline-block bg-gradient-to-r ${tech.bgGradient} text-white text-xs font-bold px-3 py-1 rounded-full shadow-md`}>
+                <div className={`inline-block bg-gradient-to-r ${tech.bgGradient} text-white text-xs font-semibold px-3 py-1 rounded-full`}>
                   {tech.specs}
                 </div>
               </div>
-
-              {/* Bottom Accent Line */}
-              <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${tech.bgGradient} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 rounded-b-2xl`}></div>
             </div>
           ))}
         </div>
@@ -270,28 +261,28 @@ const TechnologyStack = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
                 <Camera className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 1</h4>
                 <p className="text-green-100 text-sm">Hardware Capture</p>
                 <p className="text-green-200 text-xs mt-2">ESP32-CAM + Sensors</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
-                <Cpu className="w-12 h-12 text-white mx-auto mb-3 animate-pulse" />
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
+                <Cpu className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 2</h4>
                 <p className="text-green-100 text-sm">AI Processing</p>
                 <p className="text-green-200 text-xs mt-2">ResNet50 + TFLite</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
                 <Cloud className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 3</h4>
                 <p className="text-green-100 text-sm">Cloud Backend</p>
                 <p className="text-green-200 text-xs mt-2">Node.js + MongoDB</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
                 <Smartphone className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 4</h4>
                 <p className="text-green-100 text-sm">User Interface</p>

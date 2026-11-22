@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Camera, Brain, Cloud, Monitor, Zap, Shield, Database, Bell } from 'lucide-react';
 
 const Features = () => {
-  const [hoveredFeature, setHoveredFeature] = useState(null);
-
   const features = [
     {
       icon: Camera,
@@ -110,44 +108,26 @@ const Features = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              onMouseEnter={() => setHoveredFeature(index)}
-              onMouseLeave={() => setHoveredFeature(null)}
-              className={`group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border-2 border-transparent hover:border-green-400 ${
-                hoveredFeature === index ? 'transform scale-105 -translate-y-2' : ''
-              }`}
-              style={{ 
-                transitionDelay: feature.delay,
+              className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-green-300 transition-[box-shadow,border-color] duration-200"
+              style={{
                 animation: 'fadeInUp 0.6s ease-out forwards',
+                animationDelay: feature.delay,
                 opacity: 0
               }}
             >
-              {/* Icon Container */}
-              <div className={`relative mb-4 inline-block`}>
-                <div className={`absolute inset-0 ${feature.bgColor} rounded-xl blur-md opacity-50 group-hover:opacity-75 transition-opacity`}></div>
-                <div className={`relative ${feature.bgColor} p-4 rounded-xl group-hover:scale-110 transition-transform duration-300`}>
-                  <feature.icon className={`w-8 h-8 ${feature.iconColor}`} />
-                </div>
-                
-                {/* Floating Indicator */}
-                {hoveredFeature === index && (
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-ping"></div>
-                )}
+              {/* Icon */}
+              <div className={`mb-4 inline-flex ${feature.bgColor} p-3 rounded-lg`}>
+                <feature.icon className={`w-7 h-7 ${feature.iconColor}`} />
               </div>
 
               {/* Content */}
-              <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
                 {feature.title}
               </h3>
-              
+
               <p className="text-gray-600 leading-relaxed text-sm">
                 {feature.description}
               </p>
-
-              {/* Hover Effect Bar */}
-              <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${feature.color} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 rounded-b-2xl`}></div>
-
-              {/* Background Glow */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500 rounded-2xl pointer-events-none`}></div>
             </div>
           ))}
         </div>
