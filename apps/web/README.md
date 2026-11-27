@@ -1,191 +1,211 @@
-# Plant Sense — Plant Disease Detection (Client)
+<div align="center">
 
-A simple, responsive React front-end for Plant Sense: a plant disease detection application. This repository contains the client application built with Vite + React, designed to integrate with a model-backed API (or server) that performs image-based plant disease classification.
+# PlantSense — Web Dashboard
 
-This README covers how to run the project locally, the project structure, available scripts, deployment tips, and contribution guidelines.
+**React dashboard for the PlantSense IoT plant disease detection system**
 
-# Project Links
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Firebase Hosting](https://img.shields.io/badge/Firebase-Hosting-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/products/hosting)
 
-- Project Demonstrations (YouTube): https://youtu.be/vgtTrY1KByk
-- Live Website: https://plant-sense-now.web.app
-- REST API (Vercel): https://plant-disease-detection-server-one.vercel.app/diseases
-- Frontend (Client): https://github.com/mahfuzhasanreza/plant-sense-client
-- Backend (Server): https://github.com/mahfuzhasanreza/plant-sense-server
-- Model (ResNet50): https://github.com/mahfuzhasanreza/plant-sense-resnet50
-- ESP32 Modules: https://github.com/mahfuzhasanreza/plant-sense-esp32-modules
+[Live site](https://yourplantsense.vercel.app) · [Demo video](https://youtu.be/vgtTrY1KByk) · [REST API](https://plant-disease-detection-server-one.vercel.app/diseases) · [Project page](https://www.mahfuzhasanreza.dev/projects/plantsense)
+
+</div>
+
+---
 
 ## Table of contents
 
-- Project overview
-- Features
-- Tech stack
-- Quick start
-	- Prerequisites
-	- Install
-	- Run locally
-- Environment variables
-- Project structure
-- Scripts
-- Deployment
-- Contributing
-- License
-- Acknowledgements
+- [Overview](#overview)
+- [Where this fits](#where-this-fits)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Project structure](#project-structure)
+- [Routes](#routes)
+- [Data model](#data-model)
+- [Deployment](#deployment)
+- [Related repositories](#related-repositories)
+- [Team](#team)
+- [License](#license)
 
+## Overview
 
-## Project overview
+PlantSense is a low-cost IoT system that photographs a plant leaf, classifies its disease with a ResNet50 model, shows the result on the device, and records every scan in the cloud.
 
-The client provides a user-friendly UI for uploading plant images, viewing detection results, and navigating informational pages (About, Blog, FAQ, Features, etc.). The app is structured with a few shared components (NavBar, Footer) and page components under `src/Pages`.
+This repository holds the **web dashboard**. It reads detection records from the PlantSense REST API and presents them as live statistics, the latest scan, and a searchable history. It also hosts the project's landing pages (how it works, technology stack, features, FAQ, blog, about).
 
-This repo only contains the front-end. The disease prediction requires a back-end API that accepts uploaded images and returns predicted labels and optional metadata. Replace the API endpoint in the front-end configuration or environment variables to point at your server.
+## Where this fits
 
+```mermaid
+flowchart LR
+    CAM["ESP32-CAM<br/>leaf capture"] -- "JPEG over UART" --> HUB["ESP32 hub<br/>OLED · LEDs · buzzer"]
+    HUB -- "HTTP upload (Wi-Fi)" --> PI["Raspberry Pi 5<br/>FastAPI + TFLite ResNet50"]
+    PI -- "POST /diseases" --> API["Express API<br/>(Vercel)"]
+    API <--> DB[("MongoDB Atlas")]
+    WEB["<b>React dashboard</b><br/>(this repo)"] -- "GET /diseases<br/>every 30 s" --> API
+
+    style WEB fill:#16a34a,color:#fff,stroke:#15803d
+```
 
 ## Features
 
-- Responsive UI built with React and Vite
-- Routes for Home, About, Blog, FAQ, Dashboard and other informational pages
-- Shared layout with NavBar and Footer
-- Ready to integrate with an image classification API for plant disease detection
-
+| Area | What it does |
+| --- | --- |
+| **Dashboard** (`/dashboard`) | Total scans, healthy vs. diseased counts, average confidence, the latest detected plant, search and sort, auto-refresh every 30 seconds, manual refresh. |
+| **History** (`/history`) | Full detection log with search, health-status filter (all / healthy / diseased), sorting, auto-refresh, and CSV export. |
+| **Landing pages** | Hero with demo video, 8-step "How it works", technology stack, features, why-choose-us, FAQ. |
+| **Content pages** | Blog and About pages. |
+| **Responsive UI** | Built mobile-first with Tailwind CSS and DaisyUI; animations with Framer Motion. |
 
 ## Tech stack
 
-- React (JSX)
-- Vite (dev tooling and build)
-- Plain CSS (project contains `App.css` and `index.css`)
-- Optional: Firebase hosting configuration is present (`firebase.json`) for quick deployment
+| Layer | Tools |
+| --- | --- |
+| UI | React 19, React Router 7 |
+| Styling | Tailwind CSS 4, DaisyUI 5 |
+| Motion & UI widgets | Framer Motion, Swiper, React Slick, React Responsive Carousel, Lucide icons |
+| Build | Vite 7, ESLint 9 |
+| Hosting | Firebase Hosting (site `plant-sense-now`), Vercel |
 
-
-## Quick start
+## Getting started
 
 ### Prerequisites
 
-- Node.js LTS (18+) and npm or pnpm/yarn
-- A back-end API for model inference (optional for pure UI work)
+- Node.js 18 or later
+- npm
 
-
-### Install
-
-Open a terminal in the project root and run:
+### Install and run
 
 ```bash
+git clone https://github.com/mahfuzhasanreza/plant-sense-client.git
+cd plant-sense-client
 npm install
-```
-
-If you prefer yarn:
-
-```bash
-yarn
-```
-
-
-### Run locally (development)
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-The app will be available at http://localhost:5173 (Vite will print the actual URL).
+Vite serves the app at `http://localhost:5173`.
 
+### Scripts
 
-## Environment variables
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server with hot reload |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
 
-This project may read environment variables to configure API endpoints or feature flags. Create a `.env` file in the project root to add variables used by your build. Example:
+## Configuration
+
+The dashboard reads from the deployed PlantSense API:
 
 ```
-VITE_API_BASE_URL=https://api.example.com
-
-# Any other VITE_ prefixed variables will be exposed to the client at build time.
+https://plant-disease-detection-server-one.vercel.app/diseases
 ```
 
-Notes:
-- Vite only exposes environment variables prefixed with `VITE_` to client code.
-- Keep secret keys only on the server — do not put private secrets in client-side env files.
-
+The URL is set in `src/Pages/Dashboard.jsx` and `src/Pages/History.jsx`. To point the client at a local server (for example `http://localhost:5000/diseases`), change it in both files.
 
 ## Project structure
 
-Key files and folders:
+```
+plant-sense-client/
+├── index.html
+├── vite.config.js            # React + Tailwind Vite plugins
+├── firebase.json             # Firebase Hosting config (SPA rewrites)
+├── public/
+└── src/
+    ├── main.jsx              # App entry, mounts the router
+    ├── index.css / App.css
+    ├── assets/               # Logo and images
+    ├── Layout/
+    │   └── Main.jsx          # NavBar + <Outlet/> + Footer
+    ├── Routes/
+    │   └── Routes.jsx        # Route definitions
+    └── Pages/
+        ├── Home/Home.jsx     # Composes the landing sections below
+        ├── Hero.jsx
+        ├── HowItWorks.jsx
+        ├── TechnologyStack.jsx
+        ├── Features.jsx
+        ├── WhyChooseUs.jsx
+        ├── FAQ.jsx
+        ├── Dashboard.jsx     # Live statistics
+        ├── History.jsx       # Detection log + CSV export
+        ├── Blog.jsx
+        ├── About.jsx
+        └── Shared/
+            ├── NavBar/NavBar.jsx
+            └── Footer/Footer.jsx
+```
 
-- `index.html` — Vite entry HTML
-- `src/main.jsx` — React entry point
-- `src/App.jsx` — Top-level App component
-- `src/Routes/Routes.jsx` — Routing configuration
-- `src/Pages/` — Individual page components (Home, About, Blog, Dashboard, etc.)
-- `src/Shared/` — Shared components (NavBar, Footer)
-- `public/` — Static assets
-- `firebase.json` — Firebase hosting configuration (optional)
-- `package.json` — NPM scripts and dependencies
+## Routes
 
+| Path | Page |
+| --- | --- |
+| `/` | Home (landing sections) |
+| `/dashboard` | Live dashboard |
+| `/history` | Detection history |
+| `/blog` | Blog |
+| `/about` | About |
 
-## Scripts
+## Data model
 
-Common scripts available via `package.json`:
+Each detection record returned by `GET /diseases`:
 
-- `npm run dev` — Start Vite dev server
-- `npm run build` — Create production build in `dist/`
-- `npm run preview` — Preview production build locally
-- `npm run lint` — (If configured) run linter
+```json
+{
+  "_id": "68f5bcf782f4fe994c27fb40",
+  "plantType": "Tomato - Late Blight",
+  "diseaseType": "Tomato Late Blight",
+  "treatment": "Remove plants and treat with a systemic fungicide immediately.",
+  "confidence": "95%",
+  "createdAt": "2025-10-20T04:39:51.000Z",
+  "updatedAt": "2025-10-20T04:39:51.000Z"
+}
+```
 
-Check `package.json` for the exact script names and any additional utilities.
-
+A record counts as **healthy** when `diseaseType` is `Healthy` (case-insensitive); everything else counts as diseased.
 
 ## Deployment
 
-Build the app and serve the static `dist` folder with any static host (Netlify, Vercel, Firebase Hosting, GitHub Pages, S3 + CloudFront, etc.).
-
-Example using Firebase Hosting (the repo includes a `firebase.json` scaffold):
-
-1. Install Firebase CLI
+### Firebase Hosting
 
 ```bash
 npm install -g firebase-tools
-```
-
-2. Build the project
-
-```bash
 npm run build
-```
-
-3. Deploy
-
-```bash
 firebase login
-firebase init hosting # if you haven't initialized
 firebase deploy --only hosting
 ```
 
-Replace with your preferred host if not using Firebase.
+`firebase.json` serves `dist/` and rewrites every path to `index.html`, so client-side routes work on refresh.
 
+### Vercel
 
-## Contributing
+Import the repository in Vercel. Use the **Vite** preset (build command `npm run build`, output directory `dist`).
 
-Contributions are welcome. Small ways to help:
+## Related repositories
 
-- Improve documentation or examples
-- Add unit or integration tests for components
-- Build the server-side API for model inference and add integration docs
+| Repository | Description |
+| --- | --- |
+| [plant-sense-client](https://github.com/mahfuzhasanreza/plant-sense-client) | React web dashboard (this repo) |
+| [plant-sense-server](https://github.com/mahfuzhasanreza/plant-sense-server) | Express + MongoDB REST API |
+| [plant-sense-esp32-modules](https://github.com/mahfuzhasanreza/plant-sense-esp32-modules) | ESP32-CAM and ESP32 hub firmware, Raspberry Pi 5 inference server |
+| [plant-sense-resnet50](https://github.com/mahfuzhasanreza/plant-sense-resnet50) | ResNet50 training notebook and TFLite model |
 
-Please open issues and pull requests on GitHub. Follow these guidelines:
+## Team
 
-- Fork the repo and open a branch for your work
-- Keep commits small and focused
-- Add or update tests when adding functionality
-- Document configuration changes in this README
+| Name | Role |
+| --- | --- |
+| **Mahfuz Hasan Reza** | ESP32 and web developer: ESP32-CAM and hub firmware, React dashboard, Express API, project workflow, documentation |
+| **Provat Kundu** | ML model developer: trained ResNet50 on PlantVillage and exported it to TFLite |
+| **Sumaiya Supti** | Researcher and Raspberry Pi developer |
+| **Fahmida** | Hardware specialist: component setup and interfacing |
+| **Zareen** | Researcher and Raspberry Pi developer, system testing |
 
+Supervised by **Sidratul Tanzila Tasmi**.
 
 ## License
 
-This project does not include a license file by default. Add a license (for example, MIT) by creating a `LICENSE` file if you want to make the project open-source.
-
-
-## Acknowledgements
-
-- Built with React and Vite
-- The UI sections and layout were scaffolded for an educational micro-project on plant disease detection
-
-## Author
-
-Mahfuz Hasan Reza
+No license file is included yet. All rights reserved by the authors until one is added.
