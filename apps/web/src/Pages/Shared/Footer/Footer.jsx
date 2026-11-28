@@ -32,11 +32,10 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-3 group cursor-pointer">
               <div className="relative">
-                <div className="absolute inset-0 bg-green-400 rounded-xl blur-md opacity-50 group-hover:opacity-75 transition-opacity"></div>
                 <img 
                   src="https://cdn-icons-png.flaticon.com/512/628/628283.png" 
                   alt="Plant Sense Logo" 
-                  className="w-10 h-10 relative z-10 transform group-hover:rotate-12 transition-transform duration-300"
+                  className="w-10 h-10 relative z-10"
                 />
               </div>
               <span className="text-gray-800 font-bold text-xl group-hover:text-green-600 transition-colors">
@@ -107,7 +106,7 @@ const Footer = () => {
                 href="mailto:mahfuzhasanreza1@gmail.com"
                 className="flex items-center space-x-2 text-gray-600 hover:text-green-600 transition-colors duration-300 group text-sm"
               >
-                <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                <Mail className="w-4 h-4" />
                 <span>mahfuzhasanreza1@gmail.com</span>
               </a>
               
@@ -120,7 +119,7 @@ const Footer = () => {
                     aria-label={social.label}
                     className={`p-2.5 bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-gray-600 ${social.color} group border border-gray-200 hover:border-green-400`}
                   >
-                    <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                    <social.icon className="w-5 h-5" />
                   </a>
                 ))}
               </div>
@@ -137,7 +136,7 @@ const Footer = () => {
             
             <div className="flex items-center space-x-1 text-gray-600 text-sm">
               <span>Developed with</span>
-              <Heart className="w-4 h-4 text-red-500 animate-pulse" />
+              <Heart className="w-4 h-4 text-red-500" />
               <span>Mahfuz Hasan Reza</span>
             </div>
 

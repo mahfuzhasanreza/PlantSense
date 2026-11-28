@@ -93,28 +93,19 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-green-50 to-white relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-green-500 rounded-full filter blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500 rounded-full filter blur-3xl animate-pulse animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-lime-500 rounded-full filter blur-3xl animate-pulse animation-delay-4000"></div>
-      </div>
+    <section className="py-20 bg-gray-50">
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 bg-green-100 border border-green-300 rounded-full px-4 py-2 shadow-sm">
-            <Sparkles className="w-4 h-4 text-green-600" />
-            <span className="text-green-700 text-sm font-semibold">Your Plant's Best Friend</span>
-          </div>
+          <span className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-medium text-green-700">Your Plant's Best Friend</span>
           
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
             Why Choose
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600"> Plant Sense</span>
+            <span className="text-green-600"> Plant Sense</span>
           </h2>
           
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Advanced technology meets simplicity - discover why Plant Sense is the ultimate solution for plant disease detection
           </p>
         </div>
@@ -141,22 +132,18 @@ const WhyChooseUs = () => {
               </p>
 
               {/* Stats Badge */}
-              <div className={`inline-flex flex-col items-start bg-gradient-to-r ${reason.color} text-white px-4 py-2 rounded-lg`}>
-                <span className="text-2xl font-bold">{reason.stats}</span>
-                <span className="text-xs opacity-90">{reason.statsLabel}</span>
+              <div className={`inline-flex flex-col items-start bg-gray-50 border border-gray-200 px-4 py-2 rounded-lg`}>
+                <span className="text-2xl font-bold text-gray-900">{reason.stats}</span>
+                <span className="text-xs text-gray-500">{reason.statsLabel}</span>
               </div>
             </div>
           ))}
         </div>
 
         {/* Benefits Panel */}
-        <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden mb-16">
-          <div className="absolute inset-0 bg-white opacity-5">
-            <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full filter blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-white rounded-full filter blur-3xl animate-pulse animation-delay-2000"></div>
-          </div>
+        <div className="bg-green-700 rounded-2xl p-8 md:p-12 mb-16">
 
-          <div className="relative">
+          <div>
             <div className="text-center mb-8">
               <h3 className="text-3xl md:text-4xl font-bold text-white mb-2">
                 Measurable Impact on Your Plants
@@ -170,7 +157,7 @@ const WhyChooseUs = () => {
               {benefits.map((benefit, index) => (
                 <div
                   key={index}
-                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition-colors duration-200 border border-white/20"
+                  className="bg-white/10 rounded-xl p-6 text-center border border-white/20"
                 >
                   <benefit.icon className="w-8 h-8 text-white mx-auto mb-3" />
                   <div className="text-4xl font-bold text-white mb-2">{benefit.value}</div>
@@ -183,7 +170,7 @@ const WhyChooseUs = () => {
 
         {/* Feature Comparison */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-green-400 relative overflow-hidden">
+          <div className="bg-white rounded-2xl p-8 shadow-sm border-2 border-green-500 relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
               BEST CHOICE
             </div>
@@ -221,7 +208,7 @@ const WhyChooseUs = () => {
             </div>
           </div>
 
-          <div className="bg-gray-50 rounded-2xl p-8 shadow-md opacity-75">
+          <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
             <div className="text-center space-y-4">
               <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
                 <Target className="w-8 h-8 text-gray-500" />
@@ -256,7 +243,7 @@ const WhyChooseUs = () => {
             </div>
           </div>
 
-          <div className="bg-gray-50 rounded-2xl p-8 shadow-md opacity-75">
+          <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
             <div className="text-center space-y-4">
               <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
                 <Users className="w-8 h-8 text-gray-500" />
@@ -292,15 +279,6 @@ const WhyChooseUs = () => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-          animation-delay: 4s;
-        }
-      `}</style>
     </section>
   );
 };

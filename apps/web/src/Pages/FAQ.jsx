@@ -88,27 +88,19 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-green-50 to-white relative overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-green-500 rounded-full filter blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500 rounded-full filter blur-3xl"></div>
-      </div>
+    <section className="py-20 bg-gray-50">
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 bg-green-100 border border-green-300 rounded-full px-4 py-2 shadow-sm">
-            <HelpCircle className="w-4 h-4 text-green-600" />
-            <span className="text-green-700 text-sm font-semibold">Got Questions?</span>
-          </div>
+          <span className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-medium text-green-700">Got Questions?</span>
           
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
             Frequently Asked
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600"> Questions</span>
+            <span className="text-green-600"> Questions</span>
           </h2>
           
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Everything you need to know about Plant Sense and how it works
           </p>
         </div>
@@ -118,30 +110,26 @@ const FAQ = () => {
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className={`bg-white rounded-2xl shadow-lg border-2 transition-all duration-300 overflow-hidden ${
-                openIndex === index
-                  ? `${colorClasses[faq.color].border} shadow-2xl`
-                  : 'border-gray-200 hover:border-green-300'
+              className={`bg-white rounded-xl border overflow-hidden ${
+                openIndex === index ? 'border-green-500 shadow-sm' : 'border-gray-200 hover:border-gray-300'
               }`}
             >
               {/* Question */}
               <div
                 onClick={() => toggleFAQ(index)}
                 className={`flex items-start space-x-4 p-6 cursor-pointer group ${
-                  openIndex === index ? colorClasses[faq.color].bg : 'hover:bg-gray-50'
+                  openIndex === index ? '' : 'hover:bg-gray-50'
                 }`}
               >
                 {/* Icon */}
-                <div className={`${colorClasses[faq.color].bg} p-3 rounded-xl flex-shrink-0 ${
-                  openIndex === index ? 'scale-110' : 'group-hover:scale-105'
-                } transition-transform duration-300`}>
+                <div className={`${colorClasses[faq.color].bg} p-3 rounded-lg flex-shrink-0`}>
                   <faq.icon className={`w-6 h-6 ${colorClasses[faq.color].icon}`} />
                 </div>
 
                 {/* Question Text */}
                 <div className="flex-1">
-                  <h3 className={`text-lg font-bold transition-colors ${
-                    openIndex === index ? 'text-gray-900' : 'text-gray-800 group-hover:text-green-600'
+                  <h3 className={`text-lg font-semibold ${
+                    openIndex === index ? 'text-gray-900' : 'text-gray-800'
                   }`}>
                     {faq.question}
                   </h3>
@@ -152,7 +140,7 @@ const FAQ = () => {
                   <ChevronDown
                     className={`w-6 h-6 ${
                       openIndex === index ? colorClasses[faq.color].icon : 'text-gray-400'
-                    } transform transition-transform duration-300 ${
+                    } ${
                       openIndex === index ? 'rotate-180' : ''
                     }`}
                   />
@@ -161,9 +149,7 @@ const FAQ = () => {
 
               {/* Answer */}
               <div
-                className={`transition-all duration-300 ease-in-out ${
-                  openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                } overflow-hidden`}
+                className={openIndex === index ? 'block' : 'hidden'}
               >
                 <div className="px-6 pb-6 pt-2">
                   <div className={`pl-16 pr-10 text-gray-600 leading-relaxed`}>
@@ -176,14 +162,10 @@ const FAQ = () => {
         </div>
 
         {/* Bottom Help Card */}
-        <div className="mt-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-          <div className="absolute inset-0 bg-white opacity-5">
-            <div className="absolute top-0 left-0 w-40 h-40 bg-white rounded-full filter blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full filter blur-3xl animate-pulse"></div>
-          </div>
+        <div className="mt-16 bg-green-700 rounded-2xl p-8">
 
-          <div className="relative text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full backdrop-blur-sm mb-4">
+          <div className="text-center space-y-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/15 rounded-full mb-4">
               <HelpCircle className="w-8 h-8 text-white" />
             </div>
             <h3 className="text-2xl md:text-3xl font-bold text-white">
@@ -193,10 +175,10 @@ const FAQ = () => {
               Can't find the answer you're looking for? Our support team is here to help you with any questions about Plant Sense.
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-4">
-              <div className="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+              <div className="bg-white/10 px-6 py-3 rounded-xl border border-white/20">
                 <p className="text-white font-semibold">📧 mahfuzhasanreza1@gmail.com</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+              <div className="bg-white/10 px-6 py-3 rounded-xl border border-white/20">
                 <p className="text-white font-semibold">🕐 24/7 Support Available</p>
               </div>
             </div>

@@ -78,27 +78,19 @@ const Features = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-green-200 to-gray-50 relative overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-green-500 rounded-full filter blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500 rounded-full filter blur-3xl"></div>
-      </div>
+    <section className="py-20 bg-white">
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 bg-green-100 border border-green-300 rounded-full px-4 py-2 shadow-sm">
-            <Zap className="w-4 h-4 text-green-600" />
-            <span className="text-green-700 text-sm font-semibold">Powerful Features</span>
-          </div>
+          <span className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-medium text-green-700">Powerful Features</span>
           
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
             Everything You Need to
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600"> Protect Your Plants</span>
+            <span className="text-green-600"> Protect Your Plants</span>
           </h2>
           
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Advanced IoT hardware combined with cutting-edge AI technology delivers comprehensive plant health monitoring
           </p>
         </div>
@@ -109,11 +101,6 @@ const Features = () => {
             <div
               key={index}
               className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-green-300 transition-[box-shadow,border-color] duration-200"
-              style={{
-                animation: 'fadeInUp 0.6s ease-out forwards',
-                animationDelay: feature.delay,
-                opacity: 0
-              }}
             >
               {/* Icon */}
               <div className={`mb-4 inline-flex ${feature.bgColor} p-3 rounded-lg`}>
@@ -133,15 +120,11 @@ const Features = () => {
         </div>
 
         {/* Feature Highlight Banner */}
-        <div className="mt-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-          <div className="absolute inset-0 bg-white opacity-5">
-            <div className="absolute top-0 left-0 w-40 h-40 bg-white rounded-full filter blur-3xl"></div>
-            <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full filter blur-3xl"></div>
-          </div>
+        <div className="mt-16 bg-green-700 rounded-2xl p-8">
           
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 text-white">
             <div className="flex items-center space-x-4">
-              <div className="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+              <div className="bg-white/20 p-3 rounded-xl">
                 <Shield className="w-8 h-8" />
               </div>
               <div>
@@ -151,8 +134,8 @@ const Features = () => {
             </div>
             
             <div className="flex items-center space-x-4">
-              <div className="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
-                <Zap className="w-8 h-8 animate-pulse" />
+              <div className="bg-white/20 p-3 rounded-xl">
+                <Zap className="w-8 h-8" />
               </div>
               <div>
                 <div className="text-2xl font-bold">Lightning Fast</div>
@@ -161,7 +144,7 @@ const Features = () => {
             </div>
             
             <div className="flex items-center space-x-4">
-              <div className="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+              <div className="bg-white/20 p-3 rounded-xl">
                 <Cloud className="w-8 h-8" />
               </div>
               <div>
@@ -181,7 +164,7 @@ const Features = () => {
             { value: '24/7', label: 'Cloud Monitoring' }
           ].map((stat, index) => (
             <div key={index} className="text-center">
-              <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600">
+              <div className="text-4xl font-bold text-gray-900">
                 {stat.value}
               </div>
               <div className="text-sm text-gray-600 mt-1">{stat.label}</div>
@@ -189,19 +172,6 @@ const Features = () => {
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 };

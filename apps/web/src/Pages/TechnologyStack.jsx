@@ -162,27 +162,19 @@ const TechnologyStack = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-r from-blue-200 via-blue-100 to-blue-50 relative overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-green-500 rounded-full filter blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500 rounded-full filter blur-3xl"></div>
-      </div>
+    <section className="py-20 bg-white">
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 bg-green-100 border border-green-300 rounded-full px-4 py-2 shadow-sm">
-            <Cpu className="w-4 h-4 text-green-600" />
-            <span className="text-green-700 text-sm font-semibold">Powered By Innovation</span>
-          </div>
+          <span className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-medium text-green-700">Powered By Innovation</span>
           
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
             Our
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600"> Technology Stack</span>
+            <span className="text-green-600"> Technology Stack</span>
           </h2>
           
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Cutting-edge hardware and software working in perfect harmony to deliver exceptional plant disease detection
           </p>
         </div>
@@ -195,7 +187,7 @@ const TechnologyStack = () => {
               onClick={() => setActiveCategory(category.id)}
               className={`cursor-pointer px-6 py-3 rounded-xl font-semibold border transition-colors duration-200 ${
                 activeCategory === category.id
-                  ? `bg-gradient-to-r ${category.id === 'hardware' ? 'from-blue-500 to-blue-600' : category.id === 'ai' ? 'from-purple-500 to-purple-600' : category.id === 'backend' ? 'from-green-500 to-green-600' : 'from-cyan-500 to-cyan-600'} text-white border-transparent shadow-sm`
+                  ? 'bg-green-600 text-white border-green-600'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200 border-gray-300'
               }`}
             >
@@ -213,11 +205,6 @@ const TechnologyStack = () => {
             <div
               key={index}
               className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-green-300 transition-[box-shadow,border-color] duration-200"
-              style={{
-                animation: 'fadeInUp 0.5s ease-out forwards',
-                animationDelay: `${index * 100}ms`,
-                opacity: 0
-              }}
             >
               {/* Icon */}
               <div className={`${tech.bgSolid} w-14 h-14 rounded-lg flex items-center justify-center mb-4`}>
@@ -235,7 +222,7 @@ const TechnologyStack = () => {
                 </p>
 
                 {/* Specs Badge */}
-                <div className={`inline-block bg-gradient-to-r ${tech.bgGradient} text-white text-xs font-semibold px-3 py-1 rounded-full`}>
+                <div className={`inline-block ${tech.bgSolid} text-white text-xs font-semibold px-3 py-1 rounded-full`}>
                   {tech.specs}
                 </div>
               </div>
@@ -244,13 +231,9 @@ const TechnologyStack = () => {
         </div>
 
         {/* Architecture Overview */}
-        <div className="mt-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
-          <div className="absolute inset-0 bg-white opacity-5">
-            <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full filter blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-white rounded-full filter blur-3xl animate-pulse animation-delay-2000"></div>
-          </div>
+        <div className="mt-16 bg-green-700 rounded-2xl p-8 md:p-12">
 
-          <div className="relative">
+          <div>
             <div className="text-center mb-8">
               <h3 className="text-3xl md:text-4xl font-bold text-white mb-3">
                 Complete End-to-End Architecture
@@ -261,28 +244,28 @@ const TechnologyStack = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
+              <div className="bg-white/10 rounded-xl p-6 text-center border border-white/20">
                 <Camera className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 1</h4>
                 <p className="text-green-100 text-sm">Hardware Capture</p>
                 <p className="text-green-200 text-xs mt-2">ESP32-CAM + Sensors</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
+              <div className="bg-white/10 rounded-xl p-6 text-center border border-white/20">
                 <Cpu className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 2</h4>
                 <p className="text-green-100 text-sm">AI Processing</p>
                 <p className="text-green-200 text-xs mt-2">ResNet50 + TFLite</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
+              <div className="bg-white/10 rounded-xl p-6 text-center border border-white/20">
                 <Cloud className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 3</h4>
                 <p className="text-green-100 text-sm">Cloud Backend</p>
                 <p className="text-green-200 text-xs mt-2">Node.js + MongoDB</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border border-white/20 hover:bg-white/15 transition-colors duration-200">
+              <div className="bg-white/10 rounded-xl p-6 text-center border border-white/20">
                 <Smartphone className="w-12 h-12 text-white mx-auto mb-3" />
                 <h4 className="text-white font-bold text-lg mb-2">Layer 4</h4>
                 <p className="text-green-100 text-sm">User Interface</p>
@@ -292,25 +275,6 @@ const TechnologyStack = () => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-          animation-delay: 4s;
-        }
-      `}</style>
     </section>
   );
 };
